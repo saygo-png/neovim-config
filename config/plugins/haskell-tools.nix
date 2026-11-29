@@ -7,10 +7,6 @@
   inherit (config) k;
   inherit (lib.nixvim) mkRaw;
 in {
-  extraPackages = [
-    pkgs.haskellPackages.fast-tags
-  ];
-
   plugins.haskell-tools = {
     enable = true;
     hlsPackageFallback = true;
