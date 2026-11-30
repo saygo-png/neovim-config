@@ -10,6 +10,9 @@ in {
   plugins.haskell-tools = {
     enable = true;
     hlsPackageFallback = true;
+    hlsPackage = pkgs.callPackage ../pkgs/slim-hls.nix {
+      inherit (pkgs.haskellPackages) ghc;
+    };
     settings = {
       tools.repl.prefer = "cabal";
       hls.default_settings.haskell.plugin = {
