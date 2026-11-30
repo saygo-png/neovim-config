@@ -40,6 +40,8 @@ in {
     ./plugins/ide/autocomplete.nix
   ];
 
+  enablePrintInit = false;
+
   withRuby = false;
   withNodeJs = false;
   withPerl = false;
