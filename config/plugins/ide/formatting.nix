@@ -84,7 +84,7 @@ in {
   };
 
   extraPackages = [
-    pkgs.haskellPackages.cabal-gild
+    pkgs.cabal-gild
   ];
 
   userCommands.Conform = {
