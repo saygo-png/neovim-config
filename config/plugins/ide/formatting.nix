@@ -32,9 +32,9 @@ in {
       lazyLoad.settings = {
         cmd = "Conform";
         keys = toLazyKeys {
-          "<leader>cc" = k (mkRaw "function() require('conform').format({ timeout_ms = 5000}) end") "[c]onform";
-          "<leader>ct" = k (mkRaw "function() require('conform').format({ timeout_ms = 5000, formatters = { 'my-treefmt' } }) end") "[t]reefmt";
-          "<leader>cn" = k (mkRaw "function() require('conform').format({ timeout_ms = 20000, formatters = { 'flakeformat' } }) end") "[n]ix fmt";
+          "<leader>c" = k (mkRaw "function() require('conform').format({ timeout_ms = 5000}) end") "[c]onform";
+          "<leader>nt" = k (mkRaw "function() require('conform').format({ timeout_ms = 5000, formatters = { 'my-treefmt' } }) end") "[t]reefmt";
+          "<leader>nn" = k (mkRaw "function() require('conform').format({ timeout_ms = 20000, formatters = { 'flakeformat' } }) end") "[n]ix fmt";
         };
       };
 
