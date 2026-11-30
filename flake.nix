@@ -1,9 +1,12 @@
 {
   inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
     nixvim = {
       # url = "git+file:///home/samsepi0l/builds/nixvim?ref=lazy-nuscht";
       url = "github:nix-community/nixvim";
       inputs = {
+        nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.inputs.nixpkgs-lib.inputs.nixpkgs.follows = "nixvim";
       };
@@ -11,7 +14,7 @@
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixvim/nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     systems = {
@@ -22,7 +25,7 @@
     simple-tree-sitter-haskell = {
       url = "github:saygo-png/simple-tree-sitter-haskell";
       inputs = {
-        nixpkgs.follows = "nixvim/nixpkgs";
+        nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
       };
     };
@@ -33,11 +36,11 @@
     };
   };
   outputs = {
+    nixpkgs,
     nixvim,
     systems,
     ...
   } @ inputs: let
-    inherit (nixvim.inputs) nixpkgs;
     pkgsFor = nixpkgs.legacyPackages;
     eachSystem = f: nixpkgs.lib.genAttrs (import systems) (system: f system pkgsFor.${system});
     treefmtEval = eachSystem (_: pkgs: inputs.treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
