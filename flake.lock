@@ -23,11 +23,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796052521,
-        "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "19160084b0cc42000496021458929aa1b5c34f81",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -98,11 +98,11 @@
         "tree-sitter-haskell": "tree-sitter-haskell"
       },
       "locked": {
-        "lastModified": 1794341094,
-        "narHash": "sha256-2SJEI5fI+p8tHtdqCfYhyX0ZSOIwuQdSbwdoOQHZ9uw=",
+        "lastModified": 1796191206,
+        "narHash": "sha256-BaPcYDyc2VNy9lTSuv8qjtPwrdxB9OZ44B4LmRoSp6o=",
         "owner": "saygo-png",
         "repo": "simple-tree-sitter-haskell",
-        "rev": "d22a50b509eb9e1e17ea1ea60e2b3c6e52ccc196",
+        "rev": "9c6d2606a77bbe21bf5148a59d3b864b86db4638",
         "type": "github"
       },
       "original": {
