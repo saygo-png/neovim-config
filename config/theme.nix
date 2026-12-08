@@ -29,6 +29,10 @@ in {
     TelescopeMatching.link = "BlinkCmpLabelMatch"; # Same as completion matches
     TelescopePromptCounter.fg = "#504945";
     LineNr.fg = "#7c6f64";
+    LspInlayHint = {
+      fg = "#a89984";
+      bg = "#3c3836";
+    };
     CursorLineNr = {
       fg = "#7d8618";
       bg = "#3c3836"; # Gray numberline
