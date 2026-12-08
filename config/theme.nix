@@ -51,6 +51,12 @@ in {
     BlinkCmpLabelMatch = bold "bright_green";
 
     GitSignsChange.link = "GruvboxBlue";
+
+    # Neovim 0.12 groups gruvbox doesn't set yet (OkMsg: LSP progress titles)
+    OkMsg.link = "GruvboxGreen";
+    Added.link = "GruvboxGreen";
+    Changed.link = "GruvboxBlue";
+    Removed.link = "GruvboxRed";
     GitSignsCurrentLineBlame.link = "GruvboxGray";
 
     # Import keywords red like other keywords (gruvbox.nvim: Include, aqua)
