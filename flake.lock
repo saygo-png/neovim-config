@@ -98,11 +98,11 @@
         "tree-sitter-haskell": "tree-sitter-haskell"
       },
       "locked": {
-        "lastModified": 1796253224,
-        "narHash": "sha256-LcF3ARo/MB5P7Hyua1fLEShMrHkee7vW4Nk8kqI/ezs=",
+        "lastModified": 1796666143,
+        "narHash": "sha256-nNGSC3JrjReuNNPtdMpR7RrYWl98uBIywAZFTcMxOD8=",
         "owner": "saygo-png",
         "repo": "simple-tree-sitter-haskell",
-        "rev": "d9cbae8f38321b393deb7ff9b27d04982939f769",
+        "rev": "9a6754c64d88b7668bcac5611626c139891e8736",
         "type": "github"
       },
       "original": {
@@ -146,11 +146,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
