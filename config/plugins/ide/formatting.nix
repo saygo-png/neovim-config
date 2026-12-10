@@ -7,8 +7,11 @@
   inherit (config) k wk toLazyKeys;
   inherit (lib.nixvim) mkRaw;
 in {
-  # Use conform-nvim for gq formatting.
-  opts.formatexpr = "v:lua.require'conform'.formatexpr()";
+  # Use conform-nvim for gq where the filetype has a formatter, else gq wraps text.
+  opts.formatexpr = let
+    fts = builtins.attrNames (removeAttrs config.plugins.conform-nvim.settings.formatters_by_ft ["*"]);
+    hasFormatter = "{ ${lib.concatMapStringsSep ", " (ft: "${ft} = true") fts} }";
+  in ''luaeval("(${hasFormatter})[vim.bo.filetype] and require('lz.n').trigger_load('conform.nvim') and require('conform').formatexpr() or 1")'';
 
   performance.byteCompileLua.excludedPlugins = ["conform.nvim"];
 
@@ -30,7 +33,6 @@ in {
       };
 
       lazyLoad.settings = {
-        cmd = "Conform";
         keys = toLazyKeys {
           "<leader>c" = k (mkRaw "function() require('conform').format({ timeout_ms = 5000}) end") "[c]onform";
           "<leader>nt" = k (mkRaw "function() require('conform').format({ timeout_ms = 5000, formatters = { 'my-treefmt' } }) end") "[t]reefmt";
@@ -88,7 +90,7 @@ in {
   ];
 
   userCommands.Conform = {
-    command.__raw = "function() require('conform').format({ timeout_ms = 5000 }) end";
+    command.__raw = "function() require('lz.n').trigger_load('conform.nvim'); require('conform').format({ timeout_ms = 5000 }) end";
     desc = "Format using Conform with a 5s timeout";
   };
 }
