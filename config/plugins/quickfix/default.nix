@@ -1,11 +1,8 @@
 {
-  pkgs,
   config,
   lib,
   ...
 }: {
-  extraPlugins = [pkgs.vimPlugins.vim-qf];
-
   my.keymaps.normal."<leader>x" =
     config.k (lib.nixvim.mkRaw ''function() require("quicker").toggle() end '')
     "Toggle quickfi[x]";
