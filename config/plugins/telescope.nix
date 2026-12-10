@@ -31,7 +31,6 @@ in {
       "<leader>tcf" = k "<cmd>Telescope find_files cwd=%:p:h<CR>" "[t]elescope find [f]iles in [c]urrent dir";
       "<leader>tcg" = k "<cmd>Telescope live_grep cwd=%:p:h<CR>" "[t]elescope grep in [c]urrent dir";
       "<leader>tv" = k "<cmd>Telescope git_file_history<CR>" "[t]elescope [v]ersions";
-      "<leader>tp" = k "<cmd>Telescope projects<CR>" "[t]elescope [p]rojects";
       "<leader>tg" = k "<cmd>Telescope grep_string search= only_sort_text=true shorten_path=true<CR>" "[t]elescope fuzzy [g]rep";
     };
   };

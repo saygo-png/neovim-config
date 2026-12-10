@@ -26,7 +26,6 @@ in {
     ./plugins/which-key.nix
     ./plugins/colorizer.nix
     ./plugins/gitsigns.nix
-    ./plugins/project-nvim.nix
     ./plugins/colorful-winsep.nix
     ./plugins/telescope.nix
     ./plugins/nvim-tree.nix
@@ -184,6 +183,18 @@ in {
   };
 
   autoCmd = [
+    {
+      event = "BufEnter";
+      desc = "cd to the git root of the current file";
+      callback = mkRaw ''
+        function(ev)
+          local root = vim.bo[ev.buf].buftype == "" and vim.fs.root(ev.buf, ".git")
+          if root and vim.fs.dirname(root) ~= vim.fs.normalize("~/nixos/resources/haskell") then
+            vim.fn.chdir(root)
+          end
+        end
+      '';
+    }
     {
       event = ["FileType"];
       pattern = ["*"];
