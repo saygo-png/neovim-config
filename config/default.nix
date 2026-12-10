@@ -20,7 +20,6 @@ in {
     ./plugins/mini.nix
     ./plugins/flash.nix
     ./plugins/spider.nix
-    ./plugins/lualine.nix
     ./plugins/cutlass.nix
     ./plugins/rainbow.nix
     ./plugins/which-key.nix
@@ -97,6 +96,19 @@ in {
 
     # (https://neovim.io/doc/user/options.html#'laststatus')
     laststatus = 3;
+    # Diagnostics, file, git branch and diff (gitsigns), position.
+    statusline = let
+      diff = hl: key: sign: "%#${hl}#%{exists('b:gitsigns_status_dict') && get(b:gitsigns_status_dict, '${key}', 0) ? '${sign}' .. b:gitsigns_status_dict.${key} .. ' ' : ''}";
+    in
+      lib.concatStrings [
+        "%{% luaeval('(next(vim.diagnostic.count(0)) and vim.diagnostic.status() .. '' '') or ''''') %}"
+        "%t "
+        "%#GruvboxGreen#%{get(b:, 'gitsigns_head', '')} "
+        (diff "GruvboxGreen" "added" "+")
+        (diff "GruvboxOrange" "changed" "~")
+        (diff "GruvboxRed" "removed" "-")
+        "%*%=%P"
+      ];
   };
 
   globals = {
@@ -194,6 +206,12 @@ in {
           end
         end
       '';
+    }
+    {
+      event = "User";
+      pattern = "GitSignsUpdate";
+      command = "redrawstatus";
+      desc = "Show gitsigns' branch and diff in the statusline";
     }
     {
       event = ["FileType"];

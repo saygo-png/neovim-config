@@ -16,6 +16,7 @@ in {
     WinBar.bg = "NONE";
     WinBarNC.bg = "NONE"; # not focused;
     NormalFloat.bg = "NONE";
+    StatusLine.fg = "#7d8618";
     StatusLineNC.bg = "NONE";
 
     ModeMsg.fg = "#7d8618";
