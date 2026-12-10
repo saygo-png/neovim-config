@@ -4,7 +4,7 @@
   config,
   ...
 }: let
-  inherit (config) k wk toLazyKeys;
+  inherit (config) k toLazyKeys;
   inherit (lib.nixvim) mkRaw;
 in {
   # Use conform-nvim for gq where the filetype has a formatter, else gq wraps text.
@@ -16,9 +16,10 @@ in {
   performance.byteCompileLua.excludedPlugins = ["conform.nvim"];
 
   my.which-keys = {
-    "<leader>c" = wk "Format" " ";
-    "<leader>ct".icon = " ";
-    "<leader>cn".icon = " ";
+    "<leader>c".icon = " ";
+    "<leader>n".group = "Nix";
+    "<leader>nt".icon = " ";
+    "<leader>nn".icon = " ";
   };
 
   plugins = {
