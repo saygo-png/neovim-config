@@ -21,13 +21,87 @@
         "type": "github"
       }
     },
+    "git-hooks": {
+      "inputs": {
+        "flake-compat": [
+          "nlint"
+        ],
+        "nixpkgs": [
+          "nlint",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796777749,
+        "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "niceHaskell": {
+      "inputs": {
+        "nixpkgs": [
+          "nlint",
+          "nixpkgs"
+        ],
+        "systems": [
+          "nlint",
+          "systems"
+        ],
+        "treefmt-nix": [
+          "nlint",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796012513,
+        "narHash": "sha256-CRHZqlFGxOjhOfLEqkyJtayPJKqzxPs0uD54uwMhwRk=",
+        "owner": "saygo-png",
+        "repo": "nice-nixpkgs-haskell",
+        "rev": "aa40f0ca97b347e65b48c49e5fb795a90154fd30",
+        "type": "github"
+      },
+      "original": {
+        "owner": "saygo-png",
+        "repo": "nice-nixpkgs-haskell",
+        "type": "github"
+      }
+    },
+    "nixon": {
+      "inputs": {
+        "nixpkgs": [
+          "nlint",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797139380,
+        "narHash": "sha256-OFpTM+UDZk+KknJjclAxKpispGS1/K6wVgTQbrKdRV8=",
+        "owner": "manic-systems",
+        "repo": "nixon",
+        "rev": "fc4fa2cf65075fe0f113869c9f9f764228d64f02",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "nixon",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796307004,
-        "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -48,16 +122,45 @@
         ]
       },
       "locked": {
-        "lastModified": 1796442931,
-        "narHash": "sha256-TqEYVphr9p7RNjDvKvQvd3O+Us1c2eGW1eFLfx7zp/0=",
+        "lastModified": 1796767873,
+        "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "070b345db450ac19f7da2c2782c4af59740d5872",
+        "rev": "7a670a66c735f4d27b61975625582d535ae85644",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "repo": "nixvim",
+        "type": "github"
+      }
+    },
+    "nlint": {
+      "inputs": {
+        "git-hooks": "git-hooks",
+        "niceHaskell": "niceHaskell",
+        "nixon": "nixon",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797497220,
+        "narHash": "sha256-tbNbnsLM89eYyTH1Pxwwp4MwOteL6zT/8UKmEF2hwtE=",
+        "owner": "saygo-png",
+        "repo": "nlint",
+        "rev": "842d9600975cac4f41e3f22286a5ce0a1ba48a20",
+        "type": "github"
+      },
+      "original": {
+        "owner": "saygo-png",
+        "repo": "nlint",
         "type": "github"
       }
     },
@@ -81,6 +184,7 @@
       "inputs": {
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
+        "nlint": "nlint",
         "nvim-plugin-telescope-git-file-history": "nvim-plugin-telescope-git-file-history",
         "simple-tree-sitter-haskell": "simple-tree-sitter-haskell",
         "systems": "systems",

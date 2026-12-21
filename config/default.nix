@@ -30,7 +30,6 @@ in {
     ./plugins/nvim-tree.nix
     ./plugins/treesitter.nix
     ./plugins/haskell-tools.nix
-    ./plugins/vimVisualMulti.nix
 
     ./plugins/ide/lsp.nix
     ./plugins/ide/linting.nix
@@ -59,6 +58,7 @@ in {
     # Center it all.
     scrolloff = 999;
     sidescrolloff = 999;
+    scrolloffpad = 1; # Also at the end of the file
 
     synmaxcol = 300;
 
@@ -119,7 +119,7 @@ in {
 
   extraConfigLua = "vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)";
 
-  # Neovim 0.12's new message and cmdline UI.
+  # Neovim's new message and cmdline UI.
   extraConfigLuaPre = ''
     require('vim._core.ui2').enable()
   '';
@@ -155,7 +155,6 @@ in {
       "<leader>9" = k "9gt" "Go to tab 9";
 
       # Center
-      "G" = k "Gzz" "Center bottom";
       "gg" = k "ggzz" "Center top";
       "n" = k "nzz" "Next search result and center";
       "N" = k "Nzz" "Previous search result and center";
@@ -202,7 +201,7 @@ in {
         function(ev)
           local root = vim.bo[ev.buf].buftype == "" and vim.fs.root(ev.buf, ".git")
           if root and vim.fs.dirname(root) ~= vim.fs.normalize("~/nixos/resources/haskell") then
-            vim.fn.chdir(root)
+            vim.cmd.bcd(vim.fn.fnameescape(root))
           end
         end
       '';

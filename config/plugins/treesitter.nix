@@ -180,7 +180,6 @@ in {
 
         # Config files and git.
         grammar.csv
-        grammar.diff
         grammar.dockerfile
         grammar.git_config
         grammar.git_rebase

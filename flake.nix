@@ -30,6 +30,15 @@
       };
     };
 
+    nlint = {
+      url = "github:saygo-png/nlint";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+
     nvim-plugin-telescope-git-file-history = {
       url = "github:isak102/telescope-git-file-history.nvim";
       flake = false;

@@ -31,9 +31,7 @@ in {
               c.setup(${lib.nixvim.toLuaObject settings})
               for _, b in ipairs(vim.api.nvim_list_bufs()) do
                 if vim.api.nvim_buf_is_loaded(b) then
-                  vim.api.nvim_buf_call(b, function()
-                    vim.api.nvim_exec_autocmds("FileType", { group = "ColorizerSetup", buffer = b, modeline = false })
-                  end)
+                  vim.api.nvim_exec_autocmds("FileType", { group = "ColorizerSetup", buf = b, modeline = false })
                 end
               end
             else

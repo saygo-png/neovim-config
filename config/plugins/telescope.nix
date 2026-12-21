@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }: let
@@ -9,7 +10,15 @@ in {
   plugins.telescope = {
     enable = true;
     lazyLoad.settings.cmd = "Telescope";
-    extensions.fzf-native.enable = true;
+    extensions.fzf-native = {
+      enable = true;
+      # Its dependency on telescope would load telescope at startup, whose own
+      # :Telescope then replaces lz.n's, so the setup here would never run.
+      package = pkgs.vimPlugins.telescope-fzf-native-nvim.overrideAttrs {dependencies = [];};
+    };
+    # Telescope only maps this in live_grep. Elsewhere it would be Vim's
+    # i_CTRL-@, which pastes the last inserted text.
+    settings.defaults.mappings.i."<C-Space>" = lib.nixvim.mkRaw "require('telescope.actions').to_fuzzy_refine";
   };
 
   my = {
