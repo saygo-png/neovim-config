@@ -18,6 +18,7 @@
       customLinters = {
         nlint = {
           cmd = "nlint";
+          args = ["--json"];
           stdin = false;
           ignore_exitcode = true;
           parser.__raw = builtins.readFile "${inputs.nlint}/editors/nvim-lint.lua";
