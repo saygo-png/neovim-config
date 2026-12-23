@@ -151,11 +151,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797497220,
-        "narHash": "sha256-tbNbnsLM89eYyTH1Pxwwp4MwOteL6zT/8UKmEF2hwtE=",
+        "lastModified": 1798005526,
+        "narHash": "sha256-HMpZpbLUK+aJX60c09lIfzOdGQmHBZfor1+ccLBoM0U=",
         "owner": "saygo-png",
         "repo": "nlint",
-        "rev": "842d9600975cac4f41e3f22286a5ce0a1ba48a20",
+        "rev": "af493d50c871a94e43556a5956b907934baca9f3",
         "type": "github"
       },
       "original": {
